@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automatikko | Automatización para restaurantes</title>
+  <meta name="description" content="Automatización rentable para restaurantes: +25% reservas, -40% tareas repetitivas, ROI en 60 días. Soluciones prácticas y medibles." />
+  
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="Automatikko | Automatización para restaurantes" />
+  <meta property="og:description" content="Automatización rentable para restaurantes: +25% reservas, -40% tareas repetitivas, ROI en 60 días." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+
+  <!-- Schema.org Organization & LocalBusiness -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Automatikko",
+    "url": "https://automatikko.es",
+    "logo": "https://automatikko.es/logo.png",
+    "sameAs": [],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+34123456789",
+      "contactType": "customer service"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Automatikko",
+    "image": "https://automatikko.es/logo.png",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Madrid",
+      "addressCountry": "ES"
+    },
+    "telephone": "+34123456789",
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    "priceRange": "€€",
+    "servesCuisine": "Servicios de automatización para restaurantes",
+    "review": {
+      "@type": "Review",
+      "reviewRating": {
+        "@type": "Rating",
+        "ratingValue": "4.9",
+        "bestRating": "5"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Clientes satisfechos"
+      }
+    }
+  }
+  </script>
+
+  <style>
+    /* Reset y base */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    :root {
+      --azul-oscuro: #0d3b66;
+      --azul-medio: #1a5f8c;
+      --azul-claro: #3e92cc;
+      --blanco: #ffffff;
+      --gris-claro: #f5f7fa;
+      --gris-medio: #e0e5ec;
+      --gris-oscuro: #6c757d;
+      --verde: #28a745;
+      --rojo: #dc3545;
+      --sombra: 0 4px 6px rgba(0,0,0,0.1);
+      --radio: 8px;
+      --transicion: all 0.3s ease;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--azul-oscuro);
+      background-color: var(--blanco);
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, h4 {
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    ul {
+      list-style: none;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radio);
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: var(--transicion);
+      border: 2px solid transparent;
+    }
+    .btn-primary {
+      background-color: var(--azul-oscuro);
+      color: var(--blanco);
+    }
+    .btn-primary:hover, .btn-primary:focus {
+      background-color: var(--azul-medio);
+      transform: translateY(-2px);
+      box-shadow: var(--sombra);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--azul-oscuro);
+      border-color: var(--azul-oscuro);
+    }
+    .btn-secondary:hover, .btn-secondary:focus {
+      background-color: var(--azul-claro);
+      color: var(--blanco);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .section {
+      padding: 4rem 0;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+      font-size: 2.25rem;
+    }
+    .grid {
+      display: grid;
+      gap: 2rem;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .text-lg {
+      font-size: 1.125rem;
+    }
+    .text-xl {
+      font-size: 1.25rem;
+    }
+    .text-2xl {
+      font-size: 1.5rem;
+    }
+    .text-3xl {
+      font-size: 1.875rem;
+    }
+    .text-4xl {
+      font-size: 2.25rem;
+    }
+    .text-5xl {
+      font-size: 3rem;
+    }
+    .font-bold {
+      font-weight: 700;
+    }
+    .mb-2 {
+      margin-bottom: 0.5rem;
+    }
+    .mb-4 {
+      margin-bottom: 1rem;
+    }
+    .mt-4 {
+      margin-top: 1rem;
+    }
+    .mt-6 {
+      margin-top: 1.5rem;
+    }
+    .mb-6 {
+      margin-bottom: 1.5rem;
+    }
+    .py-4 {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+    .px-4 {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    .bg-azul {
+      background-color: var(--azul-oscuro);
+      color: var(--blanco);
+    }
+    .bg-gris {
+      background-color: var(--gris-claro);
+    }
+    .text-azul {
+      color: var(--azul-oscuro);
+    }
+    .text-blanco {
+      color: var(--blanco);
+    }
+    .icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background-color: var(--azul-claro);
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      color: var(--blanco);
+      font-size: 1.5rem;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: var(--blanco);
+      box-shadow: var(--sombra);
+      z-index: 1000;
+    }
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--azul-oscuro);
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      font-weight: 600;
+      color: var(--azul-oscuro);
+    }
+    .nav-links a:hover {
+      color: var(--azul-claro);
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--azul-oscuro);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 8rem 0 4rem;
+      background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-medio) 100%);
+      color: var(--blanco);
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.25rem;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+    .hero-benefits {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .benefit-item {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 1.5rem;
+      border-radius: var(--radio);
+      min-width: 200px;
+    }
+    .hero-cta {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Prueba social */
+    .social-proof {
+      background-color: var(--gris-claro);
+      padding: 2rem 0;
+    }
+    .social-proof-content {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 1rem;
+      text-align: center;
+    }
+    .client-type {
+      font-weight: 600;
+    }
+
+    /* Servicios */
+    .services-grid {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    .service-card {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      padding: 2rem;
+      box-shadow: var(--sombra);
+      transition: var(--transicion);
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .service-card h3 {
+      margin: 1rem 0;
+      color: var(--azul-oscuro);
+    }
+    .service-card p {
+      color: var(--gris-oscuro);
+    }
+    .impact {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--gris-medio);
+      font-weight: 600;
+      color: var(--verde);
+    }
+
+    /* Planes */
+    .plans {
+      background-color: var(--gris-claro);
+    }
+    .plans-grid {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+    }
+    .plan-card {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      padding: 2.5rem;
+      box-shadow: var(--sombra);
+      position: relative;
+    }
+    .plan-card.popular::before {
+      content: "Más popular";
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--azul-claro);
+      color: var(--blanco);
+      padding: 0.25rem 1rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .plan-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .plan-price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--azul-oscuro);
+      margin: 1rem 0;
+    }
+    .plan-features {
+      margin: 2rem 0;
+    }
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+    .plan-features li::before {
+      content: "✓";
+      color: var(--verde);
+      font-weight: bold;
+      margin-right: 0.5rem;
+    }
+    .plan-cta {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    /* Proceso */
+    .process-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .process-step {
+      text-align: center;
+      padding: 2rem;
+    }
+    .step-number {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      background: var(--azul-claro);
+      color: var(--blanco);
+      border-radius: 50%;
+      line-height: 40px;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+
+    /* Testimonios */
+    .testimonials-grid {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+    .testimonial-card {
+      background: var(--blanco);
+      border-radius: var(--radio);
+      padding: 2rem;
+      box-shadow: var(--sombra);
+    }
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+    .testimonial-author {
+      font-weight: 600;
+    }
+    .testimonial-role {
+      color: var(--gris-oscuro);
+      font-size: 0.9rem;
+    }
+
+    /* Garantías */
+    .trust-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+    .trust-item {
+      text-align: center;
+      padding: 1.5rem;
+    }
+    .trust-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--azul-claro);
+    }
+
+    /* FAQs */
+    .faq-item {
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--gris-medio);
+      padding-bottom: 1.5rem;
+    }
+    .faq-question {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-answer {
+      color: var(--gris-oscuro);
+      padding-top: 0.5rem;
+    }
+
+    /* CTA final */
+    .final-cta {
+      background: linear-gradient(135deg, var(--azul-oscuro) 0%, var(--azul-medio) 100%);
+      color: var(--blanco);
+      text-align: center;
+      padding: 5rem 0;
+    }
+    .final-cta h2 {
+      font-size: 2.5rem;
+      margin-bottom: 2rem;
+    }
+    .final-cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--azul-oscuro);
+      color: var(--blanco);
+      padding: 3rem 0 1rem;
+    }
+    .footer-grid {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-links a {
+      display: block;
+      color: var(--blanco);
+      opacity: 0.8;
+      margin-bottom: 0.5rem;
+    }
+    .footer-links a:hover {
+      opacity: 1;
+    }
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      font-size: 0.875rem;
+      opacity: 0.8;
+    }
+
+    /* Cookies banner */
+    .cookies-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+      padding: 1rem;
+      text-align: center;
+      z-index: 2000;
+      display: none;
+    }
+    .cookies-content {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .cookies-btn {
+      background: var(--azul-claro);
+      color: var(--blanco);
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radio);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Formulario */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group.full {
+      grid-column: span 2;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--gris-medio);
+      border-radius: var(--radio);
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .error {
+      color: var(--rojo);
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+      .hero p {
+        font-size: 1.125rem;
+      }
+      .section-title {
+        font-size: 1.875rem;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-group.full {
+        grid-column: span 1;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--blanco);
+        box-shadow: var(--sombra);
+        flex-direction: column;
+        padding: 1rem 0;
+      }
+      .nav-links.active {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .hero-cta, .final-cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      .btn {
+        width: 100%;
+        max-width: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header id="header">
+    <div class="header-container container">
+      <a href="#inicio" class="logo">Automatikko</a>
+      <button class="mobile-menu-btn" aria-label="Menú móvil" id="mobileMenuBtn">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#planes">Planes</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#proceso">Proceso</a>
+        <a href="#faq">FAQs</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a href="#contacto" class="btn btn-primary">Reserva una llamada</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="inicio" class="hero">
+    <div class="container">
+      <h1>Automatización rentable para restaurantes</h1>
+      <p>Aumento de reservas, tickets medios más altos y menos tareas repetitivas</p>
+      
+      <div class="hero-benefits">
+        <div class="benefit-item">
+          <div class="icon">📈</div>
+          <h3>+25% reservas online</h3>
+        </div>
+        <div class="benefit-item">
+          <div class="icon">⏱️</div>
+          <h3>−40% tiempo en tareas repetitivas</h3>
+        </div>
+        <div class="benefit-item">
+          <div class="icon">💰</div>
+          <h3>ROI medio en 60 días</h3>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a href="#contacto" class="btn btn-primary">Reserva una llamada</a>
+        <a href="#servicios" class="btn btn-secondary">Ver casos y resultados</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prueba social -->
+  <section class="social-proof">
+    <div class="container">
+      <div class="social-proof-content">
+        <div class="client-type">Restaurante casual</div>
+        <div class="client-type">Delivery</div>
+        <div class="client-type">Cafetería</div>
+        <div class="client-type">Bar de tapas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section id="servicios" class="section">
+    <div class="container">
+      <h2 class="section-title">Servicios enfocados a rentabilidad</h2>
+      <div class="grid services-grid">
+        <div class="service-card">
+          <div class="icon">📱</div>
+          <h3>Menú QR inteligente</h3>
+          <p>Con upselling dinámico y traducciones automáticas para turistas.</p>
+          <div class="impact">+15% ticket medio, +30% pedidos de postres</div>
+        </div>
+        <div class="service-card">
+          <div class="icon">💬</div>
+          <h3>Chatbots para WhatsApp y web</h3>
+          <p>Reservas, pedidos repetidos y respuestas 24/7 sin intervención humana.</p>
+          <div class="impact">-50% llamadas perdidas, +20% reservas nocturnas</div>
+        </div>
+        <div class="service-card">
+          <div class="icon">⭐</div>
+          <h3>Automatización de reseñas</h3>
+          <p>Solicitud tras visita, filtrado de incidencias y subida de valoración en Google.</p>
+          <div class="impact">+1.2 puntos en Google, 40% más reseñas mensuales</div>
+        </div>
+        <div class="service-card">
+          <div class="icon">📧</div>
+          <h3>Flujos de marketing</h3>
+          <p>Emails y WhatsApp segmentados (RGPD compliant) para días flojos y eventos.</p>
+          <div class="impact">+35% ocupación en días lentos, +25% repetición</div>
+        </div>
+        <div class="service-card">
+          <div class="icon">📊</div>
+          <h3>Panel de métricas</h3>
+          <p>Ocupación, ticket medio, tasa de repetición, reseñas y abandono en reservas.</p>
+          <div class="impact">Toma decisiones basadas en datos reales en tiempo real</div>
+        </div>
+        <div class="service-card">
+          <div class="icon">🔌</div>
+          <h3>Conexiones con TPV y plataformas</h3>
+          <p>Compatibilidad con Glovo, Uber Eats, Just Eat, Deliverect y sistemas TPV habituales.</p>
+          <div class="impact">Datos centralizados, sin duplicar esfuerzos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Planes -->
+  <section id="planes" class="section plans">
+    <div class="container">
+      <h2 class="section-title">Planes diseñados para tu éxito</h2>
+      <div class="grid plans-grid">
+        <div class="plan-card">
+          <div class="plan-header">
+            <h3>Básico</h3>
+            <div class="plan-price">99€/mes</div>
+            <p class="text-lg">+ 299€ puesta en marcha</p>
+          </div>
+          <ul class="plan-features">
+            <li>Menú QR inteligente</li>
+            <li>Chatbot de reservas estándar</li>
+            <li>Automatización de reseñas</li>
+            <li>Panel de métricas básico</li>
+            <li>Soporte por email</li>
+            <li>Conexión con 1 plataforma de delivery</li>
+          </ul>
+          <div class="plan-cta">
+            <a href="#contacto" class="btn btn-secondary">Contratar plan básico</a>
+          </div>
+        </div>
+        <div class="plan-card popular">
+          <div class="plan-header">
+            <h3>Premium</h3>
+            <div class="plan-price">199€/mes</div>
+            <p class="text-lg">+ 499€ puesta en marcha</p>
+          </div>
+          <ul class="plan-features">
+            <li>Todo lo del plan Básico</li>
+            <li>Flujos de marketing avanzados</li>
+            <li>Personalización del chatbot</li>
+            <li>Panel de métricas pro</li>
+            <li>Soporte prioritario (9h-18h)</li>
+            <li>Optimizaciones mensuales</li>
+            <li>Conexión con hasta 3 plataformas</li>
+          </ul>
+          <div class="plan-cta">
+            <a href="#contacto" class="btn btn-primary">Contratar plan premium</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <section id="proceso" class="section">
+    <div class="container">
+      <h2 class="section-title">Nuestro proceso de trabajo</h2>
+      <div class="grid process-grid">
+        <div class="process-step">
+          <div class="step-number">1</div>
+          <h3>Auditoría gratuita</h3>
+          <p>15-20 minutos para entender tu negocio y necesidades específicas.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">2</div>
+          <h3>Propuesta y plan de 30 días</h3>
+          <p>Plan detallado con objetivos medibles y cronograma claro.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">3</div>
+          <h3>Implementación sin parar la operación</h3>
+          <p>Configuración en horarios no punta. Go-live en 7-10 días.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">4</div>
+          <h3>Medición y mejora mensual</h3>
+          <p>Reportes mensuales y optimizaciones continuas para maximizar resultados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonios -->
+  <section id="testimonios" class="section bg-gris">
+    <div class="container">
+      <h2 class="section-title">Resultados reales de nuestros clientes</h2>
+      <div class="grid testimonials-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-text">"Implementamos el plan Premium y en 60 días aumentamos el ticket medio un 18%. El chatbot gestiona el 70% de las reservas sin intervención humana."</p>
+          <div class="testimonial-author">María López</div>
+          <div class="testimonial-role">Gerente, Restaurante La Terraza - Madrid</div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"El menú QR con upselling dinámico nos ha permitido aumentar las ventas de vinos en un 22%. La integración con nuestro TPV fue impecable."</p>
+          <div class="testimonial-author">Carlos Martínez</div>
+          <div class="testimonial-role">Propietario, Bodega El Rincón - Barcelona</div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"Pasamos de 3.2 a 4.4 en Google en 3 meses gracias a la automatización de reseñas. Ahora recibimos un 40% más de reservas online."</p>
+          <div class="testimonial-author">Ana Rodríguez</div>
+          <div class="testimonial-role">Directora, Cafetería Central - Valencia</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Garantías -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Garantías y confianza</h2>
+      <div class="grid trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon">🛡️</div>
+          <h3>Primer mes sin riesgo</h3>
+          <p>Si no ves mejora en al menos 2 métricas acordadas, trabajamos gratis la siguiente optimización.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🔒</div>
+          <h3>Cumplimiento RGPD</h3>
+          <p>Todos nuestros sistemas cumplen con la normativa europea de protección de datos.</p>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">📞</div>
+          <h3>Soporte ampliado</h3>
+          <p>Soporte técnico en horario ampliado (9h-22h) para incidencias críticas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQs -->
+  <section id="faq" class="section bg-gris">
+    <div class="container">
+      <h2 class="section-title">Preguntas frecuentes</h2>
+      <div class="faq-container">
+        <div class="faq-item">
+          <div class="faq-question" tabindex="0">
+            ¿Es compatible con mi TPV actual?
+            <span>+</span>
+          </div>
+          <div class="faq-answer">Sí, trabajamos con los principales sistemas TPV del mercado español (Sage, TPV Cloud, Restauralia, etc.) y plataformas de delivery (Glovo, Uber Eats, Just Eat, Deliverect).</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" tabindex="0">
+            ¿Cuánto tiempo tardan en implementar las soluciones?
+            <span>+</span>
+          </div>
+          <div class="faq-answer">El go-live suele ser en 7-10 días desde la firma. La auditoría y propuesta se realiza en 48-72 horas.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" tabindex="0">
+            ¿Necesita formación mi equipo?
+            <span>+</span>
+          </div>
+          <div class="faq-answer">No. Nuestras soluciones están diseñadas para ser intuitivas. Proporcionamos documentación clara y soporte continuo.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" tabindex="0">
+            ¿Hay costes ocultos o permanencia?
+            <span>+</span>
+          </div>
+          <div class="faq-answer">No hay permanencia ni costes ocultos. Puedes cancelar en cualquier momento con 30 días de antelación.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" tabindex="0">
+            ¿Quién es propietario de mis datos?
+            <span>+</span>
+          </div>
+          <div class="faq-answer">Tú eres el único propietario de tus datos. Nosotros solo los procesamos según tu autorización y cumpliendo RGPD.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" tabindex="0">
+            ¿Qué pasa en temporada alta o eventos especiales?
+            <span>+</span>
+          </div>
+          <div class="faq-answer">Nuestros sistemas escalan automáticamente. Además, ofrecemos soporte prioritario durante periodos de alta demanda.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Final -->
+  <section class="final-cta">
+    <div class="container">
+      <h2>Agenda tu auditoría gratuita</h2>
+      <div class="final-cta-buttons">
+        <a href="https://calendly.com/automatikko" target="_blank" class="btn btn-primary">Reservar en Calendly</a>
+        <a href="https://wa.me/34628301766" target="_blank" class="btn btn-secondary">Escríbenos por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="section">
+    <div class="container">
+      <h2 class="section-title">Contacto</h2>
+      <form id="contactForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="nombre">Nombre *</label>
+            <input type="text" id="nombre" required>
+            <div class="error" id="error-nombre"></div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" required>
+            <div class="error" id="error-email"></div>
+          </div>
+          <div class="form-group">
+            <label for="telefono">Teléfono *</label>
+            <input type="tel" id="telefono" required>
+            <div class="error" id="error-telefono"></div>
+          </div>
+          <div class="form-group">
+            <label for="negocio">Tipo de negocio *</label>
+            <select id="negocio" required>
+              <option value="">Selecciona...</option>
+              <option value="restaurante">Restaurante</option>
+              <option value="cafeteria">Cafetería</option>
+              <option value="bar">Bar</option>
+              <option value="delivery">Delivery</option>
+              <option value="otros">Otros</option>
+            </select>
+            <div class="error" id="error-negocio"></div>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label for="mensaje">Mensaje *</label>
+          <textarea id="mensaje" required></textarea>
+          <div class="error" id="error-mensaje"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Enviar mensaje</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="grid footer-grid">
+        <div class="footer-info">
+          <h3>Automatikko</h3>
+          <p>Automatización rentable para restaurantes</p>
+          <p>Teléfono: +34 628 30 17 66</p>
+          <p>Email: hola@automatikko.es</p>
+        </div>
+        <div class="footer-links">
+          <h4>Enlaces</h4>
+          <a href="#inicio">Inicio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#planes">Planes</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <div class="footer-links">
+          <h4>Legal</h4>
+          <a href="#">Política de privacidad</a>
+          <a href="#">Aviso legal</a>
+          <a href="#">Política de cookies</a>
+          <a href="#">Términos y condiciones</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Automatikko. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cookies Banner -->
+  <div class="cookies-banner" id="cookiesBanner">
+    <div class="cookies-content">
+      <p>Utilizamos cookies para mejorar tu experiencia. Al continuar, aceptas nuestra <a href="#" style="color:white;text-decoration:underline">política de cookies</a>.</p>
+      <div>
+        <button class="cookies-btn" id="acceptCookies">Aceptar</button>
+        <button class="cookies-btn" id="rejectCookies" style="background:#6c757d">Rechazar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Analytics placeholder (descomentar y reemplazar con tu código real) -->
+  <!--
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'GA_MEASUREMENT_ID');
+  </script>
+  -->
+
+  <script>
+    // Mobile menu toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+      document.getElementById('navLinks').classList.toggle('active');
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          window.scrollTo({
+            top: target.offsetTop - 80,
+            behavior: 'smooth'
+          });
+          // Close mobile menu if open
+          document.getElementById('navLinks').classList.remove('active');
+        }
+      });
+    });
+
+    // FAQ toggle
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', function() {
+        const answer = this.nextElementSibling;
+        const isOpen = answer.style.display === 'block';
+        
+        // Close all answers
+        document.querySelectorAll('.faq-answer').forEach(a => {
+          a.style.display = 'none';
+        });
+        document.querySelectorAll('.faq-question span').forEach(span => {
+          span.textContent = '+';
+        });
+        
+        // Toggle current answer
+        if (!isOpen) {
+          answer.style.display = 'block';
+          this.querySelector('span').textContent = '-';
+        }
+      });
+    });
+
+    // Form validation
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let isValid = true;
+      
+      // Clear previous errors
+      document.querySelectorAll('.error').forEach(el => el.textContent = '');
+      
+      // Validate fields
+      const fields = ['nombre', 'email', 'telefono', 'negocio', 'mensaje'];
+      fields.forEach(field => {
+        const input = document.getElementById(field);
+        if (!input.value.trim()) {
+          document.getElementById(`error-${field}`).textContent = 'Este campo es obligatorio';
+          isValid = false;
+        }
+      });
+      
+      // Validate email format
+      const email = document.getElementById('email').value;
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('error-email').textContent = 'Email inválido';
+        isValid = false;
+      }
+      
+      if (isValid) {
+        // In a real implementation, you would send the form data to your server here
+        alert('¡Gracias por tu mensaje! Nos pondremos en contacto contigo pronto.');
+        this.reset();
+      }
+    });
+
+    // Cookies banner
+    const cookiesBanner = document.getElementById('cookiesBanner');
+    const acceptBtn = document.getElementById('acceptCookies');
+    const rejectBtn = document.getElementById('rejectCookies');
+    
+    // Show banner if cookies not accepted
+    if (!localStorage.getItem('cookiesAccepted')) {
+      cookiesBanner.style.display = 'block';
+    }
+    
+    acceptBtn.addEventListener('click', function() {
+      localStorage.setItem('cookiesAccepted', 'true');
+      cookiesBanner.style.display = 'none';
+    });
+    
+    rejectBtn.addEventListener('click', function() {
+      localStorage.setItem('cookiesAccepted', 'false');
+      cookiesBanner.style.display = 'none';
+    });
+
+    // Sticky header
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+      } else {
+        header.style.boxShadow = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
+```
